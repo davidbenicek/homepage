@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>David Beníček</title>
+  <meta name="description" content="David Beníček — engineering manager at Smallpdf, previously at Skyscanner. Czech, living in Zürich, travelling all over.">
+  <meta property="og:title" content="David Beníček">
+  <meta property="og:description" content="Engineering manager at Smallpdf, builder of side projects. Walk around my islands.">
+  <meta property="og:url" content="https://beni.tech/">
+  <meta name="theme-color" content="#2f7fc0">
+  <link rel="shortcut icon" href="https://s3.eu-central-1.amazonaws.com/benicek/homepage/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="island/css/home.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-100450115-4"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'UA-100450115-4');</script>
+</head>
+<body>
+  <div id="stage"><div id="wrap"><canvas id="c" tabindex="-1" aria-label="Island map — use the place buttons to navigate"></canvas><div id="labels"></div></div></div>
+
+  <header>
+    <h1>David<br>Beníček</h1>
+    <p>Engineering manager · builder of side projects</p>
+  </header>
+
+  <button id="music" class="chip" aria-pressed="true">♪ Music on</button>
+
+  <div id="hud" hidden>
+    <span>⏱ <b id="hudTime">0.00s</b></span>
+    <span id="hudGoal">coin 1/4</span>
+    <button id="giveUp">Give up</button>
+  </div>
+  <div id="count" hidden aria-live="assertive"></div>
+
+  <div id="hint">↑↓←→ / WASD to walk · click a place to run there · Enter to go in</div>
+  <nav id="nav" aria-label="Destinations"></nav>
+  <div id="dpad" aria-label="Movement pad">
+    <button data-key="ArrowUp" aria-label="Up">▲</button>
+    <button data-key="ArrowLeft" aria-label="Left">◀</button>
+    <button data-key="ArrowRight" aria-label="Right">▶</button>
+    <button data-key="ArrowDown" aria-label="Down">▼</button>
+  </div>
+
+  <div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
+    <div class="box">
+      <div id="stamp" class="stamp" hidden></div>
+      <h2 id="dlgT"></h2>
+      <p id="dlgP"></p>
+      <ul id="dlgL"></ul>
+      <div id="dlgExtra"></div>
+      <div id="dlgActions"></div>
+    </div>
+  </div>
+
+  <script type="module" src="island/js/main.js"></script>
+</body>
+</html>
