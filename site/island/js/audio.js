@@ -1,4 +1,4 @@
-// 8-bit party soundtrack + sound effects, synthesised with WebAudio (no audio files).
+// 8-bit party soundtrack (plays during the quest only) + sound effects, synthesised with WebAudio (no audio files).
 const _ = null;
 // Lead melody, semitones above C5, one row per bar of 16 sixteenth notes.
 const B1 = [7,_,7,_,12,_,7,_,9,_,7,_,4,_,_,_];
@@ -15,7 +15,9 @@ const CHORDS = [C, G, Am, F, C, G, Am, F];
 const freq = m => 440 * 2 ** ((m - 69) / 12);
 let ac = null, master = null, pulse = null, noiseBuf = null, timer = null;
 let step = 0, nextT = 0, bpm = 138;
-let enabled = localStorage.getItem('db.music') !== 'off';
+// Two separate switches: the quest soundtrack is off by default, sound effects are on by default.
+let musicOn = localStorage.getItem('db.musicOn') === 'on';
+let sfxOn = localStorage.getItem('db.sfx') !== 'off';
 
 function init() {
   if (ac) return true;
@@ -62,24 +64,67 @@ function schedule() {
 }
 
 export const music = {
-  get enabled() { return enabled; },
+  get enabled() { return musicOn; },
   // Must be called from a user gesture the first time (browser autoplay rules).
   start() {
-    if (!enabled || !init()) return;
+    if (!musicOn || !init()) return;
     if (ac.state === 'suspended') ac.resume();
     if (timer) return;
-    nextT = ac.currentTime + .05; timer = setInterval(schedule, 25);
+    step = 0; nextT = ac.currentTime + .05; timer = setInterval(schedule, 25);
   },
   stop() { clearInterval(timer); timer = null; },
-  toggle() { enabled = !enabled; localStorage.setItem('db.music', enabled ? 'on' : 'off'); enabled ? this.start() : this.stop(); return enabled; },
+  toggle() { musicOn = !musicOn; localStorage.setItem('db.musicOn', musicOn ? 'on' : 'off'); if (!musicOn) this.stop(); return musicOn; },
   setTempo(v) { bpm = v; },
 };
 
+// Footsteps: 'walk' = soft thud per step, 'run' = light quick patter (throttled), 'swim' = splashy paddle, 'wet' = squelch.
+let lastStep = 0, foot = 0;
+// Create/resume the audio context inside a user gesture so later sounds (from the game loop) are allowed. Does not start music.
+export function unlockAudio() { if (init() && ac.state === 'suspended') ac.resume(); }
+
+export const sounds = {
+  get enabled() { return sfxOn; },
+  toggle() { sfxOn = !sfxOn; localStorage.setItem('db.sfx', sfxOn ? 'on' : 'off'); return sfxOn; },
+};
+
+export function footstep(kind) {
+  if (!sfxOn || !init()) return;
+  if (ac.state === 'suspended') ac.resume();
+  const t = ac.currentTime + .005;
+  if ((kind === 'run' || kind === 'wet') && t - lastStep < .075) return; // fast runs cover ~20 tiles/s; don't machine-gun
+  if (kind === 'swim' && t - lastStep < .24) return; // one stroke at a time
+  lastStep = t; foot ^= 1;
+  const thud = (f0, f1, dur, vol) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(master); o.start(t); o.stop(t + dur + .02);
+  };
+  const scuff = (freq, dur, vol, type = 'bandpass') => {
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = 1.2;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    s.connect(f).connect(g).connect(master); s.start(t, Math.random() * .3); s.stop(t + dur + .02);
+  };
+  if (kind === 'swim') { // a stroke: a swooshing splash that sweeps down
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = 3;
+    f.frequency.setValueAtTime(foot ? 2200 : 1800, t); f.frequency.exponentialRampToValueAtTime(350, t + .22);
+    g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(.9, t + .04); g.gain.exponentialRampToValueAtTime(.001, t + .26);
+    s.connect(f).connect(g).connect(master); s.start(t, Math.random() * .2); s.stop(t + .28);
+  }
+  else if (kind === 'wet') { scuff(foot ? 520 : 440, .07, .7, 'lowpass'); thud(foot ? 140 : 120, 60, .05, .35); } // squelch
+  else if (kind === 'run') { scuff(foot ? 2600 : 2100, .035, .45); thud(foot ? 190 : 170, 90, .03, .25); }
+  else { scuff(foot ? 950 : 780, .06, .6); thud(foot ? 120 : 105, 55, .07, .5); }
+}
+
 export function sfx(name) {
-  if (!init()) return;
+  if (!sfxOn || !init()) return;
   if (ac.state === 'suspended') ac.resume();
   const t = ac.currentTime + .01;
+  const talk = Array.from({ length:7 }, (_, i) => [[76, 79, 81, 84, 86][Math.floor(Math.random() * 5)], i * .055, .04]); // Animal-Crossing-ish babble
   const seq = {
+    talk,
     coin:   [[83, 0, .07], [88, .07, .18]],
     beep:   [[69, 0, .12]],
     go:     [[81, 0, .25]],
@@ -92,5 +137,5 @@ export function sfx(name) {
 // Pause the music while the tab is hidden.
 document.addEventListener('visibilitychange', () => {
   if (!ac) return;
-  if (document.hidden) ac.suspend(); else if (enabled) ac.resume();
+  if (document.hidden) ac.suspend(); else ac.resume();
 });

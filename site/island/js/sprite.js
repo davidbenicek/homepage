@@ -1,19 +1,19 @@
 // Pixel avatar: 16px wide sprite drawn from character maps (see PAL for the key).
 export const INK = '#1b1b26';
-const PAL = { k:INK, H:'#2e2019', h:'#4d3828', S:'#e3a982', s:'#c98a64', b:'#c4957a', E:'#2f7fe0', e:'#ffffff',
+const PAL = { k:INK, H:'#2e2019', h:'#4d3828', S:'#f2c7a8', s:'#dca688', b:'#d4ad94', E:'#2f7fe0', e:'#ffffff',
               G:'#73a085', g:'#587f68', w:'#eef0e2', J:'#3b3f4a', j:'#2c2f37', F:'#202020' };
 const FRONT = [
-  '....kk.kk.kk....', '...kHHkHHkHHk...', '..kHHhHHHhHHHk..', '..kHHHHHHHHHHk..', '..kHHSHHSHHSHk..', '..kHSSSSSSSSHk..',
+  '.....kkkkkk.....', '...kkHHHHHHkk...', '..kHHhHHHhHHHk..', '..kHHHHHHHHHHk..', '..kHHSHHSHHSHk..', '..kHSSSSSSSSHk..',
   '.kSSSHHSSHHSSSk.', '.kSSSeESSEeSSSk.', '..kSSSSssSSSSk..', '..kbSSSSSSSSbk..', '...kbbSkkSbbk...', '....kbbbbbbk....',
   '....kGGssGGk....', '..kGGGGGGGGGGk..', '.kGGGGwwwwGGGGk.', '.kGgGGGGGGGGgGk.', '.kGgGGGGGGGGgGk.', '.kSkGGGGGGGGkSk.',
   '...kJJJJJJJJk...', '...kJJJjjJJJk...', '...kJJJkkJJJk...', '...kJJJkkJJJk...', '...kFFFkkFFFk...', '....kkk..kkk....'];
 const BACK = [
-  '....kk.kk.kk....', '...kHHkHHkHHk...', '..kHHhHHHhHHHk..', '..kHHHHHHHHHHk..', '..kHHHHhHHHHHk..', '..kHHHHHHHHHHk..',
+  '.....kkkkkk.....', '...kkHHHHHHkk...', '..kHHhHHHhHHHk..', '..kHHHHHHHHHHk..', '..kHHHHhHHHHHk..', '..kHHHHHHHHHHk..',
   '.kSHHHHHHHHHHSk.', '.kSHHHHHHHHHHSk.', '..kHHHHHHHHHHk..', '..kHHHHHHHHHHk..', '...kSSSSSSSSk...', '....kSSSSSSk....',
   '....kGGGGGGk....', '..kGGGGGGGGGGk..', '.kGGGGGGGGGGGGk.', '.kGgGGGGGGGGgGk.', '.kGgGGGGGGGGgGk.', '.kSkGGGGGGGGkSk.',
   '...kJJJJJJJJk...', '...kJJJjjJJJk...', '...kJJJkkJJJk...', '...kJJJkkJJJk...', '...kFFFkkFFFk...', '....kkk..kkk....'];
 const SIDE = [
-  '.....kk.kk......', '....kHHkHHk.....', '...kHHhHHHHk....', '...kHHHHHHHHk...', '...kHHHHHHSHk...', '...kHHHSSSSSk...',
+  '.....kkkkk......', '....kHHHHHk.....', '...kHHhHHHHk....', '...kHHHHHHHHk...', '...kHHHHHHSHk...', '...kHHHSSSSSk...',
   '...kHHsSSHHSk...', '...kHSsSSSESk...', '...kHSSSSSSSSk..', '...kbSSSSSSSk...', '....kbbbbSkk....', '.....kbbbbk.....',
   '.....kGssGk.....', '....kGGGGGGk....', '....kGGGGGwk....', '....kGgGGGGk....', '....kGgGGGGk....', '....kGSGGGGk....',
   '....kJJJJJJk....', '....kJJJJJJk....', '....kJJkJJJk....', '....kJJkJJJk....', '....kFFkFFFFk...', '.....kk.kkkk....'];
