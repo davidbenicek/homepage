@@ -16,6 +16,9 @@ const app = express();
 // Enforce SLL
 if (process.env.ENV === 'prod')
   app.use(enforce.HTTPS({ trustProtoHeader: true }));
+// New island homepage (plain static files in /site). Registered before the React build so it owns "/".
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'site/index.html')));
+app.use('/island', express.static(path.join(__dirname, 'site/island')));
 // Serve static files from the React app
 app.use(express.static(path.join(__dirname, 'client/build')));
 const port = Number(process.env.PORT || 5000);
