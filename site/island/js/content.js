@@ -9,6 +9,11 @@ export const CONTENT = {
     p:'Engineering manager with ~10 years building products used by tens of millions of people every month. Czech, living in Zürich.',
     html:
       `<p class="cta"><a class="btn" href="island/cv/David-Benicek-CV.pdf" download>⬇ Download CV (PDF)</a></p>` +
+      sec('Work', '', ul([
+        '<b>On</b> — Senior Lead, Engineering Manager (2027 → now)',
+        '<b>Smallpdf</b> — Senior Engineer → PM for Growth → Engineering Manager (2021–2026)',
+        '<b>Skyscanner</b> — Software Engineer (2016–2021)',
+      ])) +
       sec('Education', '', ul([
         '<b>MSc Advanced Software Engineering & Management</b> — King’s College London, 2018. First class with distinction.',
         '<b>BSc Computing Science with Business & Management</b> — University of Glasgow, 2017. First class with distinction.',
